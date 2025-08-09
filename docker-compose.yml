@@ -1,0 +1,109 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile.api
+    container_name: api_service
+    ports:
+      - "8100:8100"
+    volumes:
+      - ./registry_data:/app/registry_data
+    environment:
+      - REDIS_HOST=redis
+    depends_on:
+      - redis
+    networks:
+      red_p2p:
+        aliases:
+          - api
+
+  redis:
+    image: redis:7.2
+    container_name: redis_service
+    ports:
+      - "6379:6379"
+    networks:
+      red_p2p:
+        aliases:
+          - redis
+
+  nodo1:
+    build:
+      context: .
+      dockerfile: nodo/Dockerfile.node
+    container_name: nodo1
+    hostname: nodo1
+    ports:
+      - "9101:9101"
+      - "10101:10101"
+    volumes:
+      - ./nodo/nodo1/fragmentos:/app/fragmentos
+      - ./nodo/nodo1/recibido:/app/recibido
+    environment:
+      - NODE_ID=nodo1
+      - API_URL=http://api:8100
+      - REDIS_HOST=redis
+      - PEER_PORT=9101
+    depends_on:
+      - api
+      - redis
+    networks:
+      red_p2p:
+        aliases:
+          - nodo1
+
+  nodo2:
+    build:
+      context: .
+      dockerfile: nodo/Dockerfile.node
+    container_name: nodo2
+    hostname: nodo2
+    ports:
+      - "9102:9102"
+      - "10102:10102"
+    volumes:
+      - ./nodo/nodo2/fragmentos:/app/fragmentos
+      - ./nodo/nodo2/recibido:/app/recibido
+    environment:
+      - NODE_ID=nodo2
+      - API_URL=http://api:8100
+      - REDIS_HOST=redis
+      - PEER_PORT=9102
+    depends_on:
+      - api
+      - redis
+    networks:
+      red_p2p:
+        aliases:
+          - nodo2
+
+  nodo3:
+    build:
+      context: .
+      dockerfile: nodo/Dockerfile.node
+    container_name: nodo3
+    hostname: nodo3
+    ports:
+      - "9103:9103"
+      - "10103:10103"
+    volumes:
+      - ./nodo/nodo3/fragmentos:/app/fragmentos
+      - ./nodo/nodo3/recibido:/app/recibido
+    environment:
+      - NODE_ID=nodo3
+      - API_URL=http://api:8100
+      - REDIS_HOST=redis
+      - PEER_PORT=9103
+    depends_on:
+      - api
+      - redis
+    networks:
+      red_p2p:
+        aliases:
+          - nodo3
+
+networks:
+  red_p2p:
+    driver: bridge

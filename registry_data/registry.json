@@ -1,0 +1,34 @@
+{
+    "parte_0.mp4": [
+        "nodo1"
+    ],
+    "parte_1.mp4": [
+        "nodo1"
+    ],
+    "parte_2.mp4": [
+        "nodo1"
+    ],
+    "parte_3.mp4": [
+        "nodo1"
+    ],
+    "parte_4.mp4": [
+        "nodo2",
+        "nodo1"
+    ],
+    "parte_5.mp4": [
+        "nodo2",
+        "nodo1"
+    ],
+    "parte_6.mp4": [
+        "nodo2"
+    ],
+    "parte_7.mp4": [
+        "nodo3"
+    ],
+    "parte_8.mp4": [
+        "nodo3"
+    ],
+    "parte_9.mp4": [
+        "nodo3"
+    ]
+}
